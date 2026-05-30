@@ -1,0 +1,83 @@
+{
+  "project": "UK Food Price Pressure API",
+  "model_name": "linear_regression",
+  "training_date_utc": "2026-05-25T12:11:14.956190+00:00",
+  "horizon_months": 1,
+  "target": "target_price_pressure_pct",
+  "features": [
+    "food_index",
+    "energy_index",
+    "previous_month_change_pct",
+    "three_month_change_pct",
+    "six_month_change_pct",
+    "food_index_lag_1",
+    "food_index_lag_3",
+    "food_index_lag_6",
+    "food_index_ma_3",
+    "food_index_ma_6",
+    "energy_change_pct",
+    "energy_change_lag_1",
+    "energy_index_ma_3",
+    "month",
+    "quarter",
+    "month_sin",
+    "month_cos",
+    "year"
+  ],
+  "performance": {
+    "linear_regression": {
+      "mae": 0.5302653131613034,
+      "rmse": 0.623643711502778,
+      "mape": 173117090377068.88
+    },
+    "random_forest": {
+      "mae": 0.5470419092225486,
+      "rmse": 0.6720622478054072,
+      "mape": 148789686633755.66
+    },
+    "gradient_boosting": {
+      "mae": 0.5544463215805483,
+      "rmse": 0.6800576357090818,
+      "mape": 122622927934589.77
+    }
+  },
+  "best_model_metrics": {
+    "mae": 0.5302653131613034,
+    "rmse": 0.623643711502778,
+    "mape": 173117090377068.88
+  },
+  "dataset": {
+    "source": "Office for National Statistics Consumer price inflation time series MM23",
+    "food_series": {
+      "food_and_non_alcoholic_beverages": {
+        "series_id": "d7bu",
+        "label": "Food and non-alcoholic beverages",
+        "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/d7bu/mm23"
+      },
+      "bread_and_cereals": {
+        "series_id": "d7d5",
+        "label": "Bread and cereals",
+        "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/d7d5/mm23"
+      },
+      "milk_cheese_eggs": {
+        "series_id": "d7d8",
+        "label": "Milk, cheese and eggs",
+        "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/d7d8/mm23"
+      }
+    },
+    "exogenous_series": {
+      "energy_index": {
+        "series_id": "d7ch",
+        "label": "Electricity, gas and other fuels",
+        "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/d7ch/mm23"
+      }
+    },
+    "latest_training_date": "2026-03-01",
+    "rows": 1359
+  },
+  "limitations": [
+    "National CPI category data is not a household-level forecast.",
+    "Predictions should support planning, not replace official ONS releases.",
+    "Regional predictions are not enabled until regional price data is added."
+  ]
+}
